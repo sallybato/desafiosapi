@@ -1,0 +1,24 @@
+
+Todos em GetRoutes
+
+//Crie um endpoint que retorne a quantidade total de LogsAcesso registrados.
+            /*app.MapGet("/api/logsacesso/contar", async (ControleInternoContext context) => 
+            { 
+                var total= await context.LogAcesso.CountAsync();
+                return Results.Ok(new{ TotalLogs = total});
+            });
+            */
+
+//"Crie um endpoint que retorne apenas as Permissoes que começam com a letra 'A'."
+app.MapGet("/api/permissoes/filtrar/a", async (ControleInternoContext context) =>
+{
+    var permissoesA = await context.Permissoes
+        // Usa .Where() e o método .StartsWith() do C#
+        .Where(p => p.Nome.StartsWith("A")) 
+        .ToListAsync();
+        
+    return Results.Ok(permissoesA);
+});
+
+
+
